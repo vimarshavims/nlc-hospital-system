@@ -1,0 +1,160 @@
+:root {
+  --primary: #2ecc71;
+  --dark: #0f172a;
+  --blue: #0a2540;
+  --light-text: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #020617, #0a2540);
+  color: var(--light-text);
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(15, 23, 42, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-wrap h2 {
+  color: var(--primary);
+}
+
+nav a {
+  color: var(--light-text);
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.btn-logout {
+  background: #ef4444;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 90vh;
+  background: url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3")
+              center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2,6,23,0.9), rgba(2,6,23,0.3));
+}
+
+.hero-content {
+  position: relative;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 30px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #022c22;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-right: 12px;
+}
+
+.btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 10px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* FEATURES */
+.features {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* STATS */
+.stats {
+  background: #020617;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stats h2 {
+  color: var(--primary);
+}
+
+/* FOOTER */
+.footer {
+  background: #020617;
+  padding: 20px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    padding: 40px 20px;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 25px;
+  }
+}

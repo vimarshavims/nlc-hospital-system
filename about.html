@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - NLC Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="nav-wrap">
+      <h2>NLC Hospital</h2>
+      <nav>
+        <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+        <a href="form.html"><span class="nav-icon">📝</span> Registration</a>
+        <a href="filter.html"><span class="nav-icon">🔍</span> Filter</a>
+        <a href="about.html" class="active"><span class="nav-icon">ℹ️</span> About</a>
+        <a href="login.html" class="btn-logout"><span class="nav-icon">👤</span> Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>About NLC India General Hospital</h1>
+      <p>Delivering trusted healthcare services for over 30 years.</p>
+    </div>
+  </section>
+
+  <main class="features">
+    <div class="feature-card">
+      <h3>Our Mission</h3>
+      <p>To provide compassionate, affordable, and advanced medical care to every patient.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Our Values</h3>
+      <p>We believe in transparency, patient-first care, and continuous innovation in healthcare.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Our Team</h3>
+      <p>With 200+ medical staff and specialists, we ensure expert treatment across all disciplines.</p>
+    </div>
+  </main>
+
+  <section class="stats">
+    <div>
+      <h2>50,000+</h2>
+      <p>Patients Treated</p>
+    </div>
+    <div>
+      <h2>200+</h2>
+      <p>Medical Staff</p>
+    </div>
+    <div>
+      <h2>30+</h2>
+      <p>Years of Trust</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 NLC India General Hospital. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+  <!-- Init Firebase -->
+  <script src="firebase-init.js"></script>
+
+  <script>
+    const loginLink = document.querySelector('a[href="login.html"], a.btn-logout');
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        // User is signed in
+        loginLink.innerHTML = '<span class="nav-icon">🔒</span> Logout';
+        loginLink.href = "#";
+        loginLink.onclick = (e) => {
+          e.preventDefault();
+          auth.signOut().then(() => {
+            window.location.reload();
+          }).catch((error) => {
+            console.error("Sign out error", error);
+          });
+        };
+      } else {
+        // User is signed out
+        loginLink.innerHTML = '<span class="nav-icon">👤</span> Login';
+        loginLink.href = "login.html";
+        loginLink.onclick = null;
+      }
+    });
+  </script>
+</body>
+
+</html>

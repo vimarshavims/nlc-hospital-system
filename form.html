@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Registration - NLC Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fstyle.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-wrap">
+            <h2>NLC Hospital</h2>
+            <nav>
+                <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+                <a href="form.html" class="active"><span class="nav-icon">📝</span> Registration</a>
+                <a href="filter.html"><span class="nav-icon">🔍</span> Filter</a>
+                <a href="about.html"><span class="nav-icon">ℹ️</span> About</a>
+                <a href="login.html" class="btn-logout"><span class="nav-icon">🔒</span> Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="form-hero">
+        <div class="form-container">
+            <h1>Patient Registration</h1>
+            <form id="patientForm">
+
+                <label>Patient ID</label>
+                <input type="text" placeholder="Enter Patient ID" required>
+
+                <label>First Name</label>
+                <input type="text" placeholder="Enter First Name" required>
+
+                <label>Date of Birth</label>
+                <input type="date" required>
+
+                <label>Blood Group</label>
+                <input type="text" placeholder="Enter Blood Group" required>
+
+                <label>Address</label>
+                <input type="text" placeholder="Enter Address" required>
+
+                <label>Contact Number</label>
+                <input type="text" id="phone" placeholder="Enter Contact Number" required>
+
+                <label>Gender</label>
+                <select required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Submit</button>
+                    <button type="reset" class="btn-outline">Reset</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 NLC India General Hospital. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <!-- Init Firebase -->
+    <script src="firebase-init.js"></script>
+
+    <script>
+        document.getElementById("patientForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const phone = document.getElementById("phone").value;
+
+            if (!/^\d{10}$/.test(phone)) {
+                alert("Enter valid 10-digit phone number");
+                return;
+            }
+
+            // Gather form data
+            const formData = {
+                patientId: this.querySelector('input[placeholder="Enter Patient ID"]').value,
+                firstName: this.querySelector('input[placeholder="Enter First Name"]').value,
+                dob: this.querySelector('input[type="date"]').value,
+                bloodGroup: this.querySelector('input[placeholder="Enter Blood Group"]').value,
+                address: this.querySelector('input[placeholder="Enter Address"]').value,
+                contactNumber: phone,
+                gender: this.querySelector('select').value,
+                createdAt: new Date()
+            };
+
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Use global 'db' from firebase-init.js
+            db.collection("appointments").add(formData)
+                .then((docRef) => {
+                    console.log("Document written with ID: ", docRef.id);
+                    alert("Appointment booked successfully! Redirecting to records...");
+                    setTimeout(() => {
+                        window.location.href = "filter.html";
+                    }, 500);
+                    document.getElementById("patientForm").reset();
+                })
+                .catch((error) => {
+                    console.error("Error adding document: ", error);
+                    alert("Error submitting form: " + error.message + "\nCheck Internet or Database Rules.");
+                })
+                .finally(() => {
+                    submitBtn.textContent = 'Submit';
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+
+</body>
+
+</html>
